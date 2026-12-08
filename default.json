@@ -5,6 +5,7 @@
   "baseBranchPatterns": ["main"],
   "branchPrefix": "renovate/",
   "automerge": true,
+  "platformAutomerge": true,
   "automergeType": "pr",
   "minimumReleaseAge": "3 days",
   "customManagers": [
