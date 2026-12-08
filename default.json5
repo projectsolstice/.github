@@ -1,0 +1,39 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  // Shared Project Solstice Renovate preset.
+  // Repos opt in with: "extends": ["github>projectsolstice/.github"]
+  "baseBranchPatterns": ["main"],
+  "branchPrefix": "renovate/",
+  "automerge": true,
+  "automergeType": "pr",
+  "minimumReleaseAge": "3 days",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Annotated tool versions in workflows",
+      "managerFilePatterns": ["/^\\.github/workflows/[^/]+\\.ya?ml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+[\\w-]+: \"?(?<currentValue>[^\\s\"]+)\"?"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Pin all GitHub Actions to full SHA digests",
+      "matchManagers": ["github-actions"],
+      "matchDepTypes": ["action"],
+      "pinDigests": true
+    },
+    {
+      "description": "Group routine GitHub Actions updates weekly to reduce PR noise",
+      "matchManagers": ["github-actions"],
+      "groupName": "github-actions",
+      "schedule": ["* * * * 1"]
+    },
+    {
+      "description": "Renovate releases daily; check the validator weekly",
+      "matchDepNames": ["renovate"],
+      "schedule": ["* * * * 1"]
+    }
+  ]
+}
