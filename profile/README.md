@@ -2,12 +2,16 @@
 
 An immutable, source-built Linux desktop stack.
 
-## Repositories
+## Stack
 
-- **[mercury](https://github.com/projectsolstice/mercury)** — Immutable bootc OCI desktop OS built from source with BuildStream 2 on top of `gnome-build-meta` and `freedesktop-sdk`. Owns the kernel, drivers, hardware support, Secure Boot, systemd services, portals, and core desktop/container plumbing.
-- **[triton](https://github.com/projectsolstice/triton)** — Graphical desktop and UI layer: shell, panel, launcher, notifications, greeter, lock screen, settings, and system monitor.
-- **[nx](https://github.com/projectsolstice/nx)** — Unprivileged user package layer backed by `nixpkgs-unstable` (`cache.nixos.org`) for daily CLI tools and development libraries.
+| Repository | Role |
+|---|---|
+| **[mercury](https://github.com/projectsolstice/mercury)** | Immutable `bootc` OCI desktop OS built from source with BuildStream 2 on `gnome-build-meta` and `freedesktop-sdk`. Owns the kernel, drivers, Secure Boot, systemd services, portals, and core desktop/container plumbing. |
+| **[triton](https://github.com/projectsolstice/triton)** | Wayland desktop layer for `niri`: shell, panel, launcher, notifications, greeter, lock screen, settings, and system monitor. |
+| **[kuiper](https://github.com/projectsolstice/kuiper)** | Unprivileged user package manager (`kpx`) backed by `nixpkgs-unstable` for daily CLI tools and development libraries. |
 
-## Contributing
+## Roadmap & Contributing
 
-See our org-wide [CONTRIBUTING.md](../CONTRIBUTING.md) and [SECURITY.md](../SECURITY.md).
+- **Roadmap**: tracked on the [Project Solstice](https://github.com/orgs/projectsolstice/projects/1) board
+- **Contributing**: see [CONTRIBUTING.md](../CONTRIBUTING.md)
+- **Security**: see [SECURITY.md](../SECURITY.md)
